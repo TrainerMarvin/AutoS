@@ -1,0 +1,29 @@
+{
+  "app": {
+    "name": "AutoShareS",
+    "env": "development"
+  },
+  "onebot_bridge": {
+    "adapter": "OneBotV11Bridge",
+    "base_url": "http://127.0.0.1:5700",
+    "access_token": "",
+    "secret": "",
+    "timeout": 10,
+    "self_id": 0,
+    "receive_host": "127.0.0.1",
+    "receive_port": 8080,
+    "receive_path": "/onebot",
+    "default_message_type": "private",
+    "default_target_id": 0,
+    "auto_escape": false
+  },
+  "process": {
+    "enabled": true
+  },
+  "ai_function": {
+    "enabled": false
+  },
+  "crawling": {
+    "enabled": false
+  }
+}
