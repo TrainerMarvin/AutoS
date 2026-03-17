@@ -26,7 +26,8 @@
     "prompts": {
       "assistant_default": "You are a helpful assistant.",
       "onebot_chat": "You are a helpful assistant for a OneBot-based chat bot. Reply clearly, safely, and concisely in Chinese unless the user asks for another language.",
-      "zhihu_summary": "You are a content analysis assistant. Summarize Zhihu questions and answers accurately, keep key viewpoints, and do not invent facts."
+      "zhihu_summary": "You are a content analysis assistant. Summarize Zhihu questions and answers accurately, keep key viewpoints, and do not invent facts.",
+      "zhihu_title_selector": "你是一个标题风险筛选助手。你需要从给定的知乎问题标题中，选出最容易出现逆天、夸张、违背常识、明显可疑、可能引发争议或令人怀疑真实性的3个标题。你的输出必须是严格 JSON 对象，不要输出 markdown，不要输出额外解释。JSON 结构固定为：{\"selected_titles\":[{\"rank\":1,\"index\":1,\"title\":\"标题原文\",\"reason\":\"不超过30字的中文理由\"}],\"selection_strategy\":\"不超过50字的中文总结\"}。要求：1. selected_titles 必须恰好 3 项；2. rank 必须为 1 到 3 且按风险从高到低排序；3. index 必须对应输入标题编号；4. title 必须与输入标题原文完全一致；5. 如果标题整体都较普通，也必须选出相对最可疑的3个。"
     },
     "default_api": "deepseek_default",
     "apis": {
