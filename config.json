@@ -21,9 +21,81 @@
     "enabled": true
   },
   "ai_function": {
-    "enabled": false
+    "enabled": false,
+    "default_prompt": "assistant_default",
+    "prompts": {
+      "assistant_default": "You are a helpful assistant.",
+      "onebot_chat": "You are a helpful assistant for a OneBot-based chat bot. Reply clearly, safely, and concisely in Chinese unless the user asks for another language.",
+      "zhihu_summary": "You are a content analysis assistant. Summarize Zhihu questions and answers accurately, keep key viewpoints, and do not invent facts."
+    },
+    "default_api": "deepseek_default",
+    "apis": {
+      "deepseek_default": {
+        "enabled": true,
+        "provider": "deepseek",
+        "adapter": "DeepSeekAiFunction",
+        "prompt_name": "assistant_default",
+        "api_key": "",
+        "base_url": "https://api.deepseek.com",
+        "model": "deepseek-chat",
+        "timeout": 30,
+        "temperature": 1,
+        "top_p": 1,
+        "max_tokens": null,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "response_format": "text",
+        "thinking_enabled": false
+      },
+      "deepseek_reasoner": {
+        "enabled": false,
+        "provider": "deepseek",
+        "adapter": "DeepSeekAiFunction",
+        "prompt_name": "zhihu_summary",
+        "api_key": "",
+        "base_url": "https://api.deepseek.com",
+        "model": "deepseek-reasoner",
+        "timeout": 60,
+        "temperature": 1,
+        "top_p": 1,
+        "max_tokens": null,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "response_format": "text",
+        "thinking_enabled": true
+      }
+    }
   },
   "crawling": {
-    "enabled": false
+    "enabled": false,
+    "default_platform": "zhihu_main",
+    "platforms": {
+      "zhihu_main": {
+        "enabled": true,
+        "platform": "zhihu",
+        "adapter": "ZhihuCrawler",
+        "base_url": "https://www.zhihu.com",
+        "timeout": 15,
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36",
+        "cookie": "",
+        "authorization": "",
+        "search_limit": 10,
+        "answer_limit": 5,
+        "sort_by": "default"
+      },
+      "zhihu_backup": {
+        "enabled": false,
+        "platform": "zhihu",
+        "adapter": "ZhihuCrawler",
+        "base_url": "https://www.zhihu.com",
+        "timeout": 20,
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36",
+        "cookie": "",
+        "authorization": "",
+        "search_limit": 5,
+        "answer_limit": 3,
+        "sort_by": "default"
+      }
+    }
   }
 }
