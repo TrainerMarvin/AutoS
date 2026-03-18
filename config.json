@@ -36,7 +36,7 @@
         "provider": "deepseek",
         "adapter": "DeepSeekAiFunction",
         "prompt_name": "assistant_default",
-        "api_key": "sk-54f4ff0452544a9d803d2f697c50bc7c",
+        "api_key": "",
         "base_url": "https://api.deepseek.com",
         "model": "deepseek-chat",
         "timeout": 30,
@@ -67,6 +67,30 @@
       }
     }
   },
+  "module": {
+    "title_selector": {
+      "default_provider": "follow_default_ai",
+      "providers": {
+        "deepseek": {
+          "adapter": "DeepSeekTitleSelector",
+          "prompt_name": "zhihu_title_selector",
+          "top_k": 3,
+          "temperature": 0.2,
+          "max_reason_length": 30
+        }
+      }
+    },
+    "article_scorer": {
+      "default_provider": "follow_default_ai",
+      "providers": {
+        "deepseek": {
+          "adapter": "DeepSeekArticleScorer",
+          "standard_file_path": "LocalFile/shit_standard.md",
+          "temperature": 0.1
+        }
+      }
+    }
+  },
   "crawling": {
     "enabled": false,
     "default_platform": "zhihu_main",
@@ -78,7 +102,7 @@
         "base_url": "https://www.zhihu.com",
         "timeout": 15,
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36",
-        "cookie": "_xsrf=hYOo2Cchmcbk37aBocKLCdoXmvA3XsMi; _zap=7b3ee6f8-1a06-4760-a64a-8f4295945f02; d_c0=eLKTOWB-NxuPTicyp0vHO4J7evTd4dZfnxo=|1760360584; __zse_ck=005_4tsOduCTAIHKwDT9d9RVrPV3kyVxb4VVpyE6E4W43MYjbWFUVxaqJ5WNSI5J7Kw=NmaF9L6JNQv6=WWdJaBVec8IWEAPBIJpOtfaUTEwouluRCKNSWCCCdCYOsVmN95C-lx+peenZqzmZ9qPAiF9lvcnosB4UzqH3tkMt7dx/HMaJR1z6OF6n11SaY2Sd2C9jgXli24sLRUMGm4Xvb7n9v5heQPJO4437hVSB3cUa9U5LPQ3ERhLcbUom0su0VFYT/Lb2wG4BRP3l6e7ZjrGOWK+XTbkEh04XqkI6c67Ssa8=; Hm_lvt_98beee57fd2ef70ccdd5ca52b9740c49=1772735646,1773042155,1773661514,1773727249; HMACCOUNT=76BF5CA64F88468A; z_c0=2|1:0|10:1773727287|4:z_c0|92:Mi4xVHI4VkJnQUFBQUI0c3BNNVlINDNHeVlBQUFCZ0FsVk55SkdXYWdDUlhuN3VMOHFKcGx4UFVsVWdZX3BnMDUzcm1n|d65ed7af26f669a90cdf361c6c550670de945aaab71970b6a1ff95ee759341f3; BEC=e9bdbc10d489caddf435785a710b7029; Hm_lpvt_98beee57fd2ef70ccdd5ca52b9740c49=1773753152",
+        "cookie": "",
         "authorization": "",
         "search_limit": 10,
         "answer_limit": 5,
@@ -91,7 +115,7 @@
         "base_url": "https://www.zhihu.com",
         "timeout": 20,
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36",
-        "cookie": "_xsrf=hYOo2Cchmcbk37aBocKLCdoXmvA3XsMi; _zap=7b3ee6f8-1a06-4760-a64a-8f4295945f02; d_c0=eLKTOWB-NxuPTicyp0vHO4J7evTd4dZfnxo=|1760360584; __zse_ck=005_4tsOduCTAIHKwDT9d9RVrPV3kyVxb4VVpyE6E4W43MYjbWFUVxaqJ5WNSI5J7Kw=NmaF9L6JNQv6=WWdJaBVec8IWEAPBIJpOtfaUTEwouluRCKNSWCCCdCYOsVmN95C-lx+peenZqzmZ9qPAiF9lvcnosB4UzqH3tkMt7dx/HMaJR1z6OF6n11SaY2Sd2C9jgXli24sLRUMGm4Xvb7n9v5heQPJO4437hVSB3cUa9U5LPQ3ERhLcbUom0su0VFYT/Lb2wG4BRP3l6e7ZjrGOWK+XTbkEh04XqkI6c67Ssa8=; Hm_lvt_98beee57fd2ef70ccdd5ca52b9740c49=1772735646,1773042155,1773661514,1773727249; HMACCOUNT=76BF5CA64F88468A; z_c0=2|1:0|10:1773727287|4:z_c0|92:Mi4xVHI4VkJnQUFBQUI0c3BNNVlINDNHeVlBQUFCZ0FsVk55SkdXYWdDUlhuN3VMOHFKcGx4UFVsVWdZX3BnMDUzcm1n|d65ed7af26f669a90cdf361c6c550670de945aaab71970b6a1ff95ee759341f3; BEC=e9bdbc10d489caddf435785a710b7029; Hm_lpvt_98beee57fd2ef70ccdd5ca52b9740c49=1773753152",
+        "cookie": "",
         "authorization": "",
         "search_limit": 5,
         "answer_limit": 3,

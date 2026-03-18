@@ -31,6 +31,24 @@ def create_onebot_bridge(config: dict[str, Any]) -> Any:
     return _create_instance(ONEBOT_BRIDGE_REGISTRY, config, default_name="onebot_bridge")
 
 
+def create_title_selector(config: dict[str, Any]) -> Any:
+    from Module import DeepSeekTitleSelector
+
+    registry = {
+        "DeepSeekTitleSelector": DeepSeekTitleSelector,
+    }
+    return _create_instance(registry, config, default_name="title_selector")
+
+
+def create_article_scorer(config: dict[str, Any]) -> Any:
+    from Module import DeepSeekArticleScorer
+
+    registry = {
+        "DeepSeekArticleScorer": DeepSeekArticleScorer,
+    }
+    return _create_instance(registry, config, default_name="article_scorer")
+
+
 def _create_instance(registry: dict[str, type], config: dict[str, Any], default_name: str) -> Any:
     adapter = config.get("adapter")
     if not adapter:

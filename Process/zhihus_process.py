@@ -3,7 +3,6 @@ from __future__ import annotations
 from typing import Any
 
 from Entity import AppEntity
-from Module import DeepSeekTitleSelector
 from Module.Interface import TitleSelectorInterface
 from Process.base import BaseProcess
 
@@ -42,29 +41,14 @@ class ZhiHuSProcess(BaseProcess):
         }
 
     def _createTitleSelector(self) -> TitleSelectorInterface:
-        defaultAiConfig = self.appEntity.config_loader.get_ai_function_config()
         selectorConfig = dict(self.titleSelectorConfig)
         selectorConfig.setdefault("config_path", self.configPath)
-        selectorConfig.setdefault("ai_function_name", defaultAiConfig.get("instance_name"))
         selectorConfig.setdefault("top_k", self.topK)
 
-        selectorClass = self._resolveTitleSelectorClass(defaultAiConfig)
-        selector = selectorClass(config=selectorConfig)
+        selector = self.appEntity.get_title_selector(config=selectorConfig)
         if not isinstance(selector, TitleSelectorInterface):
             raise RuntimeError("Resolved title selector does not implement TitleSelectorInterface.")
         return selector
-
-    @staticmethod
-    def _resolveTitleSelectorClass(aiConfig: dict[str, Any]) -> type[TitleSelectorInterface]:
-        provider = str(aiConfig.get("provider", "")).lower()
-        adapter = str(aiConfig.get("adapter", "")).lower()
-
-        if provider == "deepseek" or adapter == "deepseekaifunction":
-            return DeepSeekTitleSelector
-
-        raise RuntimeError(
-            "No TitleSelectorInterface implementation is registered for the default ai_function."
-        )
 
     @staticmethod
     def _resolveKeyword(payload: Any, **kwargs: Any) -> str:

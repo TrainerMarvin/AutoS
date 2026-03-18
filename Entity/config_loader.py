@@ -96,6 +96,48 @@ class ConfigLoader:
         resolved.setdefault("instance_name", target_name)
         return resolved
 
+    def get_module_config(
+        self,
+        module_name: str,
+        provider: str | None = None,
+        ai_function_name: str | None = None,
+    ) -> dict[str, Any]:
+        section = self.load().get("module")
+        if not isinstance(section, dict):
+            raise ValueError("Missing module configuration.")
+
+        module_config = section.get(module_name)
+        if not isinstance(module_config, dict):
+            raise KeyError(f"Module config not found: {module_name}")
+
+        providers = module_config.get("providers")
+        if not isinstance(providers, dict) or not providers:
+            raise ValueError(f"Missing module.{module_name}.providers configuration.")
+
+        resolved_provider = provider or module_config.get("default_provider")
+        if not resolved_provider or str(resolved_provider) == "follow_default_ai":
+            ai_config = self.get_ai_function_config(ai_function_name)
+            resolved_provider = ai_config.get("provider")
+
+        if not resolved_provider:
+            raise ValueError(f"Unable to resolve provider for module: {module_name}")
+
+        provider_name = str(resolved_provider)
+        provider_config = providers.get(provider_name)
+        if not isinstance(provider_config, dict):
+            raise KeyError(f"Module provider config not found: {module_name}.{provider_name}")
+
+        resolved = {
+            key: value
+            for key, value in module_config.items()
+            if key not in {"providers", "default_provider"}
+        }
+        resolved.update(provider_config)
+        resolved.setdefault("module_name", module_name)
+        resolved.setdefault("provider", provider_name)
+        resolved.setdefault("instance_name", f"{module_name}_{provider_name}")
+        return resolved
+
     def list_ai_function_configs(self, enabled_only: bool = False) -> dict[str, dict[str, Any]]:
         section = self.load().get("ai_function", {})
         apis = section.get("apis", {})
